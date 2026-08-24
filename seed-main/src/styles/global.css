@@ -1,0 +1,227 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Expose the tokens to Tailwind's utility generator so `bg-paper-soft`,
+ * `text-muted`, `rounded-lg` etc. resolve to the design system rather than
+ * Tailwind's stock palette. */
+@theme inline {
+  --color-seed-green: var(--seed-green);
+  --color-seed-green-dark: var(--seed-green-dark);
+  --color-seed-green-mid: var(--seed-green-mid);
+  --color-seed-green-light: var(--seed-green-light);
+  --color-seed-green-wash: var(--seed-green-wash);
+  --color-seed-green-wash-strong: var(--seed-green-wash-strong);
+  --color-seed-olive: var(--seed-olive);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-viewer: var(--paper-viewer);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-paper-note: var(--paper-note);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-muted: var(--muted);
+  --color-muted-soft: var(--muted-soft);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-line-hair: var(--border-hair);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-float: var(--shadow-float);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Structural guarantee, not a band-aid: the shell below is built from
+     * stacking flex columns, so nothing can produce horizontal overflow. */
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  input {
+    font: inherit;
+    color: inherit;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* A single, consistent focus ring for keyboard users only. */
+  :focus-visible {
+    outline: 2px solid var(--seed-green-mid);
+    outline-offset: 2px;
+    border-radius: var(--r-xs);
+  }
+
+  ::selection {
+    background: var(--seed-green-wash-strong);
+    color: var(--seed-green-dark);
+  }
+}
+
+@layer components {
+  /* ---- Editorial type -------------------------------------------------- */
+
+  /* The italic small-caps section labels: "SEED LIBRARY", "KEY FACTS". */
+  .eyebrow {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .eyebrow-green {
+    color: var(--seed-green);
+  }
+
+  /* Scientific names — always italic serif. */
+  .binomial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink-strong);
+    line-height: 1.05;
+  }
+
+  /* ---- Surfaces -------------------------------------------------------- */
+  .panel {
+    background: var(--paper-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    background: var(--paper-raised);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ---- Scrollbars: thin, warm, unobtrusive ----------------------------- */
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--r-pill);
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Paper grain — an extremely faint fibre texture over the app ground so
+   * large ivory areas do not read as flat digital fill. */
+  .paper-grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(140, 120, 70, 0.035) 0 1px, transparent 1px),
+      radial-gradient(circle at 70% 65%, rgba(140, 120, 70, 0.03) 0 1px, transparent 1px);
+    background-size: 13px 13px, 19px 19px;
+  }
+}
+
+/* The annotation marker's expanding ring. Slow and low-contrast on purpose:
+ * it should read as a scientific annotation, not a map pin. */
+@keyframes seed-ping {
+  0%   { transform: scale(0.62); opacity: 0.55; }
+  70%  { transform: scale(1.5);  opacity: 0; }
+  100% { transform: scale(1.5);  opacity: 0; }
+}
+
+/* The loading specimen germinating: root draws, then shoot, then leaf opens. */
+@keyframes seed-draw {
+  0%   { stroke-dashoffset: 16; }
+  45%  { stroke-dashoffset: 0; }
+  85%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 16; }
+}
+
+@keyframes seed-leaf {
+  0%, 20%   { transform: scale(0); opacity: 0; }
+  55%, 82%  { transform: scale(1); opacity: 1; }
+  100%      { transform: scale(0); opacity: 0; }
+}

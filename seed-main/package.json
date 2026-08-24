@@ -1,0 +1,47 @@
+{
+  "name": "seed-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Seed Atlas — an interactive 3D crop science and seed anatomy learning platform.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "assets:models": "node scripts/optimize-models.mjs",
+    "assets:images": "node scripts/optimize-images.mjs",
+    "assets:thumbs": "node scripts/render-thumbnails.mjs",
+    "assets": "npm run assets:draco && npm run assets:images && npm run assets:models && npm run assets:thumbs && npm run assets:globe",
+    "shots": "node scripts/screenshot.mjs",
+    "assets:draco": "node -e \"const fs=require('fs');fs.mkdirSync('public/draco',{recursive:true});for(const f of ['draco_decoder.wasm','draco_wasm_wrapper.js'])fs.copyFileSync('node_modules/three/examples/jsm/libs/draco/gltf/'+f,'public/draco/'+f);console.log('draco decoder copied to public/draco')\"",
+    "assets:globe": "node scripts/build-globe.mjs"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "gsap": "^3.13.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.185.1",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.4.2",
+    "@gltf-transform/core": "^4.4.2",
+    "@gltf-transform/extensions": "^4.4.2",
+    "@gltf-transform/functions": "^4.4.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.185.4",
+    "@vitejs/plugin-react": "^6.1.0",
+    "draco3d": "^1.5.7",
+    "meshoptimizer": "^1.2.0",
+    "puppeteer": "^25.8.0",
+    "sharp": "^0.35.3",
+    "tailwindcss": "^4.3.3",
+    "topojson-client": "^3.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.2.2",
+    "world-atlas": "^2.0.2"
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f2e8" />
+    <title>Seed Atlas — Explore seeds. Understand life.</title>
+    <meta
+      name="description"
+      content="An interactive 3D crop-science atlas. Explore seed anatomy, storage tissue, embryo structure, germination and crop geography across eight staple crops."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- The first specimen and the Draco decoder are on the critical path for
+         the viewer. Starting both during JS parse rather than after it removes
+         a full round trip from time-to-first-specimen. These paths mirror
+         DEFAULT_SEED_ID / DEFAULT_VIEW_ID in src/data/index.ts. -->
+    <link rel="preload" href="/seeds/maize/maize-section.glb" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" crossorigin="anonymous" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e5b34'/%3E%3Cpath d='M22 9c0 7-4 11-10 11 0-7 4-11 10-11Z' fill='%23a8cf9a'/%3E%3Cpath d='M10 24c0-5 3-9 8-12' stroke='%23f6f2e8' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
